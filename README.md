@@ -2,7 +2,7 @@
 
 A version-controlled archive of my resume, documenting my growth as a software engineer.
 
-**[Latest resume](latest/DEEP_LUKHI.pdf) · [Download PDF](latest/DEEP_LUKHI.pdf?raw=true) · [LaTeX source](versions/v5/DEEP_LUKHI.tex)**
+**[Latest resume](latest/DEEP_LUKHI.pdf) · [Download PDF](https://raw.githubusercontent.com/deeplukhi/resume-evolution/main/latest/DEEP_LUKHI.pdf) · [LaTeX source](latest/DEEP_LUKHI.tex)**
 
 ## Version history
 
@@ -16,4 +16,6 @@ A version-controlled archive of my resume, documenting my growth as a software e
 
 ## Updating the resume
 
-Add a new version folder with its PDF and LaTeX source, replace the latest PDF, and add a short entry to this table. Keep previous versions unchanged.
+**[Upload New Version](https://github.com/deeplukhi/resume-evolution/upload/main/versions)**
+
+Create a folder named `v6` (or the next version number) on your computer, place one PDF and one `.tex` file inside it, and drag the folder into the upload page. Commit to `main`. The workflow updates the latest files and adds a version-history row automatically. Edit the Evolution column manually to describe your changes. Keep previous versions unchanged.
