@@ -17,5 +17,3 @@ A version-controlled archive of my resume, documenting my growth as a software e
 ## Updating the resume
 
 **[Upload New Version](https://github.com/deeplukhi/resume-evolution/upload/main/versions)**
-
-Create a folder named `v6` (or the next version number) on your computer, place one PDF and one `.tex` file inside it, and drag the folder into the upload page. Commit to `main`. The workflow updates the latest files and adds a version-history row automatically. Edit the Evolution column manually to describe your changes. Keep previous versions unchanged.
