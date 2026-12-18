@@ -1,0 +1,75 @@
+name: Publish latest resume
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'versions/**'
+      - '.github/workflows/publish-resume.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: publish-resume
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update latest files and README
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import shutil
+
+          versions = []
+          for folder in Path('versions').iterdir():
+              if not folder.is_dir() or not re.fullmatch(r'v[1-9][0-9]*', folder.name):
+                  continue
+              pdfs = list(folder.glob('*.pdf'))
+              sources = list(folder.glob('*.tex'))
+              if len(pdfs) != 1 or len(sources) != 1:
+                  raise SystemExit(f'{folder}: expected exactly one PDF and one LaTeX file')
+              with pdfs[0].open('rb') as f:
+                  if f.read(5) != b'%PDF-':
+                      raise SystemExit(f'{pdfs[0]} is not a PDF')
+              if not sources[0].stat().st_size:
+                  raise SystemExit(f'{sources[0]} is empty')
+              versions.append((int(folder.name[1:]), pdfs[0], sources[0]))
+          if not versions:
+              raise SystemExit('No resume versions found')
+          versions.sort()
+          latest, pdf, tex = versions[-1]
+          readme = Path('README.md')
+          text = readme.read_text()
+          start = text.index('## Version history')
+          end = text.index('## Updating the resume', start)
+          notes = {}
+          for line in text[start:end].splitlines():
+              match = re.match(r'^\| V(\d+)(?: \(latest\))? \|', line)
+              if match:
+                  notes[int(match[1])] = line.rsplit('|', 2)[1].strip()
+          rows = ['## Version history', '', '| Version | PDF | LaTeX | Evolution |', '|---|---|---|---|']
+          for number, pdf_path, tex_path in versions:
+              label = f'V{number}' + (' (latest)' if number == latest else '')
+              note = notes.get(number, 'New resume version.')
+              from urllib.parse import quote
+              rows.append(f'| {label} | [PDF]({quote(pdf_path.as_posix())}) | [TeX]({quote(tex_path.as_posix())}) | {note} |')
+          Path('latest').mkdir(exist_ok=True)
+          shutil.copyfile(pdf, 'latest/DEEP_LUKHI.pdf')
+          shutil.copyfile(tex, 'latest/DEEP_LUKHI.tex')
+          readme.write_text(text[:start] + '\n'.join(rows) + '\n\n' + text[end:])
+          PY
+      - name: Commit updated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest/DEEP_LUKHI.pdf latest/DEEP_LUKHI.tex README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Update latest resume and version history"
+            git push origin HEAD:main
+          fi
