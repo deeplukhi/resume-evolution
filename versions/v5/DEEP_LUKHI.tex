@@ -1,0 +1,159 @@
+%-------------------------
+% Resume - Deep Lukhi
+% Based on: Jake's Resume template (MIT License)
+% Compile with: pdfLaTeX (works on Overleaf as-is)
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\input{glyphtounicode}
+
+% Links: plain black text, no underline; request a new window/tab where the PDF viewer supports it
+\hypersetup{pdfnewwindow=true}
+\newcommand{\link}[2]{\href{#1}{#2}}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.58in}
+\addtolength{\evensidemargin}{-0.58in}
+\addtolength{\textwidth}{1.16in}
+\addtolength{\topmargin}{-0.62in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+
+% Navy blue section headings
+\definecolor{navyblue}{HTML}{173B5C}
+\titleformat{\section}{\color{navyblue}\raggedright\large\bfseries}{}{0em}{\MakeUppercase}[\color{navyblue}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+% ATS-parsable PDF
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \item
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \small #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{1pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small #2 \\
+    \end{tabular*}\vspace{0pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, label=\textbullet, itemsep=1.5pt, topsep=3pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
+
+%-------------------------------------------%
+\begin{document}
+
+%---------- HEADING ----------%
+\begin{center}
+    {\Huge \color{navyblue}\textbf{DEEP LUKHI}} \\[5pt]
+    \small
+    \href{tel:+918460908591}{+91 84609 08591} $\,|\,$
+    \href{mailto:deeplukhi11@gmail.com}{deeplukhi11@gmail.com} $\,|\,$
+    \href{https://www.linkedin.com/in/deeplukhi/}{LinkedIn} $\,|\,$
+    \href{https://github.com/deeplukhi}{GitHub} $\,|\,$
+    \href{https://deeplukhi.vercel.app/}{Portfolio} $\,|\,$
+    \href{https://codolio.com/profile/deeplukhi}{Coding Profile}
+\end{center}
+
+%---------- SUMMARY ----------%
+\section{Summary}
+\small{\textbf{Software Engineer} with \textbf{production experience} building backend and compliance systems in \textbf{Node.js} and \textbf{TypeScript} across the full \textbf{Software Development Life Cycle (SDLC)}. Skilled in \textbf{RESTful API development}, \textbf{SQL/PostgreSQL}, \textbf{debugging}, \textbf{error handling}, \textbf{unit, integration, and API testing}, and \textbf{code review}. Experienced with \textbf{Agile/Scrum}, \textbf{CI/CD}, \textbf{Docker}, and \textbf{AI-assisted development}, with a strong \textbf{problem solving}, \textbf{DSA}, and \textbf{OOP} foundation.}
+
+%---------- EDUCATION ----------%
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Bhagwan Mahavir University}{Surat, India}
+      {B.Tech in Information Technology \,|\, SGPA: 8.0 / 10}{2023 -- 2027}
+  \resumeSubHeadingListEnd
+  \vspace{-2pt}
+  \small{\textbf{Coursework:} Data Structures \& Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks}
+
+%---------- EXPERIENCE ----------%
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Vailora Technolab}{}
+      {Backend Developer Intern}{Feb 2026 -- Jul 2026}
+      \small{\textbf{Tech Stack:} \emph{TypeScript, Node.js, Express, React, PostgreSQL, SQL, Prisma, Postman, Swagger}}
+      \resumeItemListStart
+        \resumeItem{Built a \textbf{GST E-Invoice (IRN) and E-Way Bill compliance backend} integrated with the Masters India GSP: \textbf{15+ REST APIs} covering generation, cancellation, and Part-B updates, with robust \textbf{error handling}.}
+        \resumeItem{Designed a provider-agnostic \textbf{Anti-Corruption Layer}; new compliance vendors plug in via a single interface.}
+        \resumeItem{Implemented a \textbf{DB-backed outbox pattern} with a cron worker, \textbf{exponential backoff} (30s $\rightarrow$ 6h), and an hourly reconciliation sweep for expired E-Way Bills, achieving zero failed documents in production.}
+        \resumeItem{Engineered a \textbf{tax-accurate billing engine} with GST rounding correction and \textbf{server-side 3-tier price resolution}, eliminating client-side price manipulation; zero discrepancies across \textbf{200+ unit tests}.}
+        \resumeItem{Secured credentials with versioned \textbf{AES-256-GCM encryption} (key-rotation ready) and log redaction, validated by an automated audit script and team \textbf{code reviews}.}
+        \resumeItem{Built an \textbf{OSRM} driving-distance service with a Haversine fallback to auto-fill E-Way Bill shipping distance.}
+        \resumeItem{Shipped \textbf{7 React compliance components} (dashboard, E-Way Bill lifecycle, credential settings) and integrated IRN/QR into print layouts across 20+ files.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%---------- PROJECTS ----------%
+\section{Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\href{https://snippetvault-v1.vercel.app/}{\textbf{SnippetVault}} $\,|\,$ \emph{Node.js, Express.js, PostgreSQL, Prisma, Elasticsearch, React, Docker}}
+          {\link{https://snippetvault-v1.vercel.app/}{Live} $\,|\,$ \link{https://github.com/deeplukhi/Snippet-Manager-Frontend}{Frontend} $\,|\,$ \link{https://github.com/deeplukhi/Snippet-Manager-Backend}{Backend}}
+          \resumeItemListStart
+            \resumeItem{Designed a \textbf{stateless, layered REST API} (controller $\rightarrow$ service $\rightarrow$ repository) with \textbf{JWT auth}, request validation, and \textbf{Swagger} docs, built for \textbf{horizontal scalability}.}
+            \resumeItem{Integrated \textbf{Elasticsearch} for fast, scalable \textbf{full-text search} with relevance ranking over snippet titles, tags, and code, keeping \textbf{PostgreSQL} as the source of truth.}
+            \resumeItem{Built a responsive \textbf{React} frontend with \textbf{Monaco editor}, \textbf{syntax highlighting}, and debounced search; \textbf{containerized with Docker} and deployed on \textbf{Vercel} with Git-based automated deployments.}
+          \resumeItemListEnd
+      \resumeProjectHeading
+          {\href{https://github.com/deeplukhi/Social-Recommendation-Engine}{\textbf{Social Recommendation Engine}} $\,|\,$ \emph{C++, Graphs, DSA}}
+          {\link{https://github.com/deeplukhi/Social-Recommendation-Engine}{GitHub}}
+          \resumeItemListStart
+            \resumeItem{Built a \textbf{graph-based} recommendation engine using \textbf{adjacency lists} to model user relationships and content interactions.}
+            \resumeItem{Implemented collaborative filtering, popularity-based ranking, and \textbf{BFS traversal} for personalized recommendations in \textbf{O(V+E)} time.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%---------- SKILLS ----------%
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0in, label={}]
+    \small{\item{
+     \textbf{Languages:} C, C++, JavaScript, TypeScript, SQL \\
+     \textbf{Backend:} Node.js, Express.js, RESTful APIs, API Development, JWT, Error Handling \\
+     \textbf{Frontend:} React \\
+     \textbf{Databases:} PostgreSQL, MySQL, Prisma ORM, Elasticsearch \\
+     \textbf{Tools \& Practices:} Git, Docker, Postman, Swagger, CI/CD, Agile/Scrum, Debugging, Code Review, AI-Assisted Development \\
+     \textbf{Testing:} Unit Testing, Integration Testing, API Testing \\
+     \textbf{Core CS:} DSA, OOP, DBMS, OS, CN, SDLC, Problem Solving
+    }}
+ \end{itemize}
+
+%---------- ACHIEVEMENTS ----------%
+\section{Achievements \& Certifications}
+  \begin{itemize}[leftmargin=0.16in, label=\textbullet, itemsep=1.5pt, topsep=2pt, parsep=0pt]
+    \resumeItem{\textbf{Rank 1} at university level on GeeksforGeeks; solved \textbf{550+} DSA problems across LeetCode, GFG, and CodeStudio (\link{https://codolio.com/profile/deeplukhi}{profile}).}
+    \resumeItem{Participated in \textbf{Smart India Hackathon}, a nationwide innovation competition.}
+  \end{itemize}
+
+\end{document}
